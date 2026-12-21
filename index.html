@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>指尖梳妝台</title>
+<meta name="claude:search" content="線上美甲設計小遊戲「指尖梳妝台」。玩家選甲型、刷上甲油膠、擺放玫瑰、鑰匙、蝴蝶結、熊貓、貓爪、骷髏頭等立體貼飾、灑水鑽，再按住照燈固定，最後輸出一張給美甲師看的設計單。歐式復古風，古董白、舊金雕花鏡框、蕾絲簾與水晶吊燈，也可稱為 nail art designer、press-on nail maker。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600&family=Pinyon+Script&display=swap">
+<style>
+:root{color-scheme:light;--ink:#3a2e25;--dim:#65574a;--line:#b9a98f;--bg:#ebe4d6;--silver:linear-gradient(135deg,#fbf5e6,#b39a6b 22%,#f3ead3 42%,#a1885a 63%,#efe4c8 82%,#8f774b)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:repeating-linear-gradient(90deg,#0000 0 118px,#d8cdb9 118px 119px,#f7f2e7 119px 120px),linear-gradient(#f3eee3,#dfd5c3);color:var(--ink);font:16px/1.5 "Noto Serif TC","Songti TC",PMingLiU,"Noto Serif CJK TC",serif;overflow:hidden}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;background:#fbf7ee;border:1px solid var(--line);border-radius:2px;padding:0 12px;white-space:nowrap;user-select:none;-webkit-user-select:none}
+button:hover{border-color:#7d6847}
+button[aria-pressed=true]{background:#57463a;color:#fffaf0;border-color:#57463a}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:2px solid #57463a;outline-offset:2px}
+.app{height:100%;display:grid;grid-template:auto auto minmax(0,1fr) auto auto auto/minmax(0,1fr);gap:8px;padding:10px 12px}
+header{display:flex;align-items:center;gap:8px}
+h1{margin:0;flex:1;font-size:24px;line-height:1.05;font-weight:600;letter-spacing:.06em}
+#logo{display:block;width:62px;height:58px}h1 span{display:block;font:400 20px/1.1 "Pinyon Script",cursive;color:var(--dim);letter-spacing:.04em}
+.row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.row>*{flex:none}
+#fingers button,#tabs button{flex:1 1 0;padding:0 4px}
+#fingers button{min-height:40px;font-size:15px}
+.mirror{position:relative;padding:11px;background:var(--silver);border-radius:26px;box-shadow:0 5px 14px #5a47304d,inset 0 0 0 2px #fdf8ea,inset 0 0 0 4px #9d8559}
+.velvet{position:relative;height:100%;border-radius:18px;overflow:hidden;background:radial-gradient(ellipse at 34% 26%,#fff3dc66,#0000 60%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .35' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .18 0 0 0 0 .12 0 0 0 .55 -.12'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(ellipse at 45% 40%,#d6cabb,#ab9d8c 60%,#6f6153);box-shadow:inset 0 0 0 2px #7d683f,inset 0 0 26px #4a3b2a80}
+#deco,#lamp0{filter:blur(2.6px)}
+#deco{opacity:.86;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#lamp0{position:absolute;top:0;left:50%;height:min(38%,190px);transform:translateX(-50%);pointer-events:none}
+.orn{position:absolute;width:58px;height:58px;z-index:2;pointer-events:none}
+.orn:nth-of-type(1){left:-14px;top:-14px}.orn:nth-of-type(2){right:-14px;top:-14px}.orn:nth-of-type(3){left:-14px;bottom:-14px}.orn:nth-of-type(4){right:-14px;bottom:-14px}
+#st{position:absolute;inset:0;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}
+#hint{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);max-width:92%;width:max-content;background:#fbf7eeeb;color:#3a2e25;padding:5px 14px;font-size:14px;text-align:center;pointer-events:none}
+#lampfx{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 0,#fff,#c9b6ff 30%,#7a55e066 62%,#0000)}
+#edit button{padding:0 10px;font-size:15px}
+#panel{height:132px;overflow-y:auto}
+#panel p{margin:0 0 8px;font-size:14px;color:var(--dim)}
+#panel .row{margin-bottom:8px}
+.pal{gap:8px}
+.pal button{width:76px;height:86px;padding:4px 0 2px;font-size:13px;line-height:1.2;touch-action:pan-x;background:#d6cdbd}
+.pal svg{width:54px;height:54px;display:block;margin:0 auto 2px;pointer-events:none}
+.sw{display:inline-block;width:20px;height:20px;border-radius:50%;vertical-align:-5px;margin-right:6px;border:1px solid #999}
+.lamp{width:100%;min-height:64px;font-size:18px;position:relative;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.lamp i{position:absolute;inset:0;background:#a48bf0;transform-origin:left;transform:scaleX(0)}.lamp b{position:relative;font-weight:600}
+.main{background:#57463a;color:#fffaf0;border-color:#57463a}
+#ghost{position:fixed;width:80px;height:80px;margin:-40px;pointer-events:none;z-index:9}
+dialog{background:#f6f0e4;color:var(--ink);border:2px solid #a1885a;border-radius:4px;padding:16px;width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px)}
+dialog::backdrop{background:#3a2e25b0}
+dialog h2{margin:0 0 8px;font-size:20px}dialog img{width:100%;display:block;margin:10px 0}
+dialog textarea{width:100%;height:60px;resize:vertical;background:#fffdf7;border:1px solid var(--line);padding:8px}
+dialog p{margin:0 0 10px;font-size:14px;color:var(--dim)}
+[hidden]{display:none!important}
+@media(max-width:859px){.orn{width:46px;height:46px}.orn:nth-of-type(odd){left:-9px}.orn:nth-of-type(even){right:-9px}}
+@media(min-width:860px){
+ .app{grid-template:auto auto minmax(0,1fr) auto/minmax(0,1fr) 380px;gap:10px 18px;padding:16px 22px}
+ header{grid-column:1/-1}h1{font-size:32px}#logo{width:84px;height:78px}
+ #fingers{grid-area:2/1}.mirror{grid-area:3/1}#edit{grid-area:4/1}
+ #tabs{grid-area:2/2}#panel{grid-area:3/2/5/3;height:auto}
+ #panel .row{flex-wrap:wrap}#panel:has([data-k]){display:flex;flex-direction:column}#panel>*{flex:none}#panel .row:has([data-k]){order:2;gap:6px}.pal button{width:69px;height:82px}.pal svg{width:52px;height:52px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header><h1 aria-label="指尖梳妝台"><svg id="logo" viewBox="-58 -58 116 108" aria-hidden="true"></svg></h1><button id="snd" aria-pressed="true">聲音</button><button id="card" class="main">設計單</button></header>
+  <div class="row" id="fingers"></div>
+  <div class="mirror"><svg class="orn" viewBox="-54 -54 108 108"></svg><svg class="orn" viewBox="-54 -54 108 108"></svg><svg class="orn" viewBox="-54 -54 108 108"></svg><svg class="orn" viewBox="-54 -54 108 108"></svg><div class="velvet"><svg id="deco"></svg><svg id="lamp0" viewBox="-110 0 220 190"></svg><svg id="st" role="application" aria-label="五片指甲，可拖曳擺放貼飾"></svg><div id="lampfx"></div><div id="hint" role="status"></div></div></div>
+  <div class="row" id="edit"></div>
+  <div class="row" id="tabs"></div>
+  <div id="panel"></div>
+</div>
+<dialog id="dlg"><h2>給美甲師的設計單</h2><p>長按或按右鍵就能存圖，帶去給美甲師看。</p>
+  <label for="note">想跟美甲師說的話</label><textarea id="note" maxlength="60" placeholder="例如：想要裸透感，貼飾集中在甲面根部"></textarea>
+  <img id="out" alt="美甲設計單"><div class="row"><a id="dl" download="nail-design.png"><button type="button" class="main" tabindex="-1">下載圖片</button></a><button id="close">回去繼續改</button></div></dialog>
+<script>
+{
+const $=i=>document.getElementById(i),st=$('st'),rnd=(a,b)=>a+Math.random()*(b-a),pickOne=a=>a[Math.random()*a.length|0],clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ===== 顏色 ===== */
+const C={silver:{n:'銀',l:'#fffdf8',m:'#a5a19d',d:'#3b3735'},black:{n:'黑',l:'#77727a',m:'#211e22',d:'#070607'},cream:{n:'奶白',l:'#fffef8',m:'#efe5cd',d:'#a08f6c'},wine:{n:'酒紅',l:'#ec6a82',m:'#8c1331',d:'#360410'},pink:{n:'粉',l:'#ffeaf0',m:'#f0a8bb',d:'#9d4d64'},lilac:{n:'淡紫',l:'#f6eeff',m:'#c4afe2',d:'#65508c'},gold:{n:'古銅金',l:'#fbe9bd',m:'#ad8640',d:'#46300f'}};
+const BASE={nude:{n:'裸透',a:'#efd5ca',b:'#cfa496',o:.93},cream:{n:'奶白',a:'#fffdf5',b:'#e6dcc7',o:1},black:{n:'亮黑',a:'#3b3a42',b:'#08080a',o:1},wine:{n:'酒紅',a:'#a81c3f',b:'#4a0518',o:1},chrome:{n:'鏡面銀',a:'#ffffff',b:'#7c808c',o:1},pink:{n:'霧粉',a:'#fbd9e1',b:'#dd9fb0',o:1},lilac:{n:'淡紫',a:'#ebdff8',b:'#b8a1d8',o:1},smoke:{n:'煙灰',a:'#b9b6c2',b:'#5f5b6b',o:.9}};
+const FX={none:'素面',french:'法式',white:'白法式',ombre:'漸層',marble:'大理石',cat:'貓眼',crack:'冰裂',stripe:'條紋',argyle:'菱格',piano:'琴鍵',corset:'綁帶',net:'網紗'};
+const DEFS=`<defs>${Object.entries(C).map(([k,c])=>`<linearGradient id="m-${k}" gradientUnits="userSpaceOnUse" x1="-30" y1="-40" x2="30" y2="40"><stop offset="0" stop-color="${c.l}"/><stop offset=".2" stop-color="${c.m}"/>${k==='silver'||k==='gold'?`<stop offset=".34" stop-color="${c.d}"/><stop offset=".42" stop-color="${c.m}"/>`:''}<stop offset=".5" stop-color="${k==='black'?'#4b474d':c.l}"/><stop offset=".66" stop-color="${c.m}"/><stop offset="1" stop-color="${c.d}"/></linearGradient><radialGradient id="r-${k}" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="${c.l}"/><stop offset=".45" stop-color="${c.m}"/><stop offset="1" stop-color="${c.d}"/></radialGradient>`).join('')}
+${Object.entries(BASE).map(([k,b])=>`<linearGradient id="pb-${k}" x1="0" y1="0" x2="1" y2="1">${k==='chrome'?'<stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#8c909c"/><stop offset=".45" stop-color="#f7f8fb"/><stop offset=".7" stop-color="#6e727e"/><stop offset="1" stop-color="#e4e6ec"/>':`<stop offset="0" stop-color="${b.a}"/><stop offset="1" stop-color="${b.b}"/>`}</linearGradient>`).join('')}
+<radialGradient id="gem" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#cdd9e6"/><stop offset="1" stop-color="#66707f"/></radialGradient>
+<radialGradient id="prl" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#f3ebe4"/><stop offset=".85" stop-color="#c2b3b0"/><stop offset="1" stop-color="#e8dcd8"/></radialGradient>
+<linearGradient id="side" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-opacity=".32"/><stop offset=".22" stop-opacity="0"/><stop offset=".8" stop-opacity="0"/><stop offset="1" stop-opacity=".36"/></linearGradient>
+<linearGradient id="fade" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="fadeb" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#111"/><stop offset=".6" stop-color="#111" stop-opacity="0"/></linearGradient>
+<linearGradient id="cat" x1="0" y1="1" x2="1" y2="0"><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset=".7" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<filter id="sh" x="-40%" y="-40%" width="180%" height="190%"><feDropShadow dx="2" dy="5" stdDeviation="3" flood-opacity=".5"/></filter>
+<filter id="bev" x="-25%" y="-25%" width="150%" height="155%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .16 .22 .08 .5 0" result="h0"/><feGaussianBlur in="h0" stdDeviation="1.5" result="h"/>
+<feDiffuseLighting in="h" surfaceScale="7" diffuseConstant="1.12" lighting-color="#fff8ee" result="df"><feDistantLight azimuth="235" elevation="56"/></feDiffuseLighting><feComposite in="SourceGraphic" in2="df" operator="arithmetic" k1="1.02" k2=".1" k3="0" k4="0" result="lit"/><feComposite in="lit" in2="SourceAlpha" operator="in" result="lit2"/>
+<feSpecularLighting in="h" surfaceScale="7" specularConstant=".85" specularExponent="26" lighting-color="#fff" result="sp"><feDistantLight azimuth="235" elevation="50"/></feSpecularLighting><feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/><feGaussianBlur in="sp2" stdDeviation=".35" result="sp3"/>
+<feGaussianBlur in="SourceAlpha" stdDeviation="3.2"/><feOffset dx="3" dy="6"/><feComponentTransfer result="s1"><feFuncA type="linear" slope=".42"/></feComponentTransfer><feGaussianBlur in="SourceAlpha" stdDeviation="1"/><feOffset dx="1" dy="1.8"/><feComponentTransfer result="s2"><feFuncA type="linear" slope=".5"/></feComponentTransfer>
+<feMerge><feMergeNode in="s1"/><feMergeNode in="s2"/><feMergeNode in="lit2"/><feMergeNode in="sp3"/></feMerge></filter>
+<filter id="bl2" x="-30%" y="-10%" width="160%" height="120%"><feGaussianBlur stdDeviation="2.2"/></filter><filter id="bl7" x="-40%" y="-20%" width="180%" height="150%"><feGaussianBlur stdDeviation="8"/></filter>
+<linearGradient id="hl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".5" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/></linearGradient>
+<linearGradient id="vsh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#3a1f14" stop-opacity=".26"/></linearGradient></defs>`;
+
+/* ===== 貼飾：座標約 -50..50，全部用 SVG 畫 ===== */
+const F=c=>`url(#m-${c})`,R=c=>`url(#r-${c})`;
+const tube=(d,w,c)=>`<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${d}" stroke="${C[c].d}" stroke-width="${w+1.6}"/><path d="${d}" stroke="${F(c)}" stroke-width="${w}"/><path d="${d}" stroke="${C[c].l}" stroke-width="${w*.25}" opacity=".85" transform="translate(${-w*.2} ${-w*.2})"/></g>`;
+const ring=(x,y,a,b=a)=>`M${x-a} ${y}a${a} ${b} 0 1 0 ${2*a} 0a${a} ${b} 0 1 0 ${-2*a} 0`;
+const heart=(x,y,s,a)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 11C-15 0-13-12-6-12C-2-12 0-8 0-7C0-8 2-12 6-12C13-12 15 0 0 11Z" ${a}/>`;
+const gem=(x,y,r)=>{const N=8,p=(q,o)=>Array.from({length:N},(_,i)=>[(x+Math.cos((i+o)*Math.PI*2/N)*q).toFixed(2),(y+Math.sin((i+o)*Math.PI*2/N)*q).toFixed(2)]),o=p(r,0),m=p(r*.78,.5),n=p(r*.46,0),t=[.95,.35,.72,.2,.6,.12,.85,.45],g=v=>`rgb(${[96,104,114].map(b=>Math.round(b*(1-v)*.75+v*255)).join()})`;let h=`<circle cx="${x}" cy="${y}" r="${r*1.07}" fill="#57524f"/><circle cx="${x}" cy="${y}" r="${r}" fill="#a9b4bd"/>`;
+ for(let i=0;i<N;i++){const k=(i+1)%N;h+=`<path d="M${o[i]}L${m[i]}L${o[k]}Z" fill="${g(t[(i+3)%8])}"/><path d="M${o[i]}L${m[i]}L${n[i]}L${m[(i+7)%8]}Z" fill="${g(t[i])}"/><path d="M${n[i]}L${m[i]}L${n[k]}Z" fill="${g(t[(i+5)%8])}"/><path d="M${x} ${y}L${n[i]}L${n[k]}Z" fill="${g(.45+t[(i*3)%8]*.55)}"/>`}
+ return h+`<path d="M${n[4]}L${n[5]}L${n[6]}L${x} ${y}Z" fill="#fff" opacity=".9"/><circle cx="${x+r*.34}" cy="${y+r*.4}" r="${r*.09}" fill="#fff"/>`};
+const edge=c=>c==='black'?'#3b373d':C[c].d;
+const K={
+ rose:{n:'玫瑰',c:'black',s:0.86,f:c=>{let h='';for(const d of[-1,1])h+=`<path d="M${d*18} 26Q${d*34} 22 ${d*46} 40Q${d*26} 46 ${d*14} 32Z" fill="${F(c)}" stroke="${C[c].d}"/>`;
+   for(let i=0;i<6;i++){const a=i/6*6.283+.3;h+=`<circle cx="${Math.cos(a)*20}" cy="${Math.sin(a)*20}" r="21" fill="${R(c)}" stroke="${C[c].d}" stroke-width="1.6"/>`}
+   for(let i=0;i<5;i++){const a=i/5*6.283;h+=`<circle cx="${Math.cos(a)*11}" cy="${Math.sin(a)*11}" r="15" fill="${R(c)}" stroke="${C[c].d}" stroke-width="1.6"/>`}
+   return h+`<circle r="12" fill="${R(c)}" stroke="${C[c].d}" stroke-width="1.6"/><path d="M-6 2A6 6 0 1 1 5 5M-2 1A3 3 0 1 1 3 2" fill="none" stroke="${C[c].d}" stroke-width="2" stroke-linecap="round"/>`}},
+ bow:{n:'蝴蝶結',c:'black',s:0.98,f:c=>{const w='M3 0C14-26 42-36 46-20C48-9 41-4 41 0C41 4 48 10 46 20C42 34 14 24 3 0Z',t='M2 4L22 42L12 38L5 46L-3 8Z';const e=`fill="${F(c)}" stroke="${edge(c)}" stroke-width="1.6" stroke-linejoin="round"`;
+   return [1,-1].map(d=>`<g transform="scale(${d} 1)"><path d="${t}" ${e}/><path d="${w}" ${e}/><path d="M9 0Q24-9 35-13M9 1Q24 8 34 14" fill="none" stroke="${C[c].l}" stroke-width="2" opacity=".6" stroke-linecap="round"/></g>`).join('')+gem(0,0,10)}},
+ key:{n:'鑰匙',c:'silver',s:1.0,f:c=>tube('M0-10V44M0 42H15V35M0 29H12V23',6,c)+tube(ring(0,-38,9)+ring(-13,-22,9)+ring(13,-22,9),5,c)+tube('M-7-7H7M-5 0H5',4,c)+gem(0,-26,6)},
+ paw:{n:'貓爪',c:'cream',s:0.82,f:c=>{const p=c==='black'||c==='wine'?'#f2a3b8':'#e88aa4',a=`fill="${R(c)}" stroke="${C[c].d}" stroke-width="2"`;return `<path d="M-37 6C-46-10-30-26-20-20C-20-40-2-42 0-28C2-42 20-40 20-20C30-26 46-10 37 6C44 34 20 46 0 46C-20 46-44 34-37 6Z" ${a}/><path d="M0 4C14 4 23 20 18 29C14 36 6 31 0 31C-6 31-14 36-18 29C-23 20-14 4 0 4Z" fill="${p}"/><g fill="${p}"><ellipse cx="-28" cy="-5" rx="6.5" ry="9" transform="rotate(-24 -28 -5)"/><ellipse cx="-10" cy="-21" rx="6.5" ry="9"/><ellipse cx="10" cy="-21" rx="6.5" ry="9"/><ellipse cx="28" cy="-5" rx="6.5" ry="9" transform="rotate(24 28 -5)"/></g><ellipse cx="-6" cy="13" rx="5" ry="3" fill="#fff" opacity=".7"/>`}},
+ skull:{n:'骷髏頭',c:'silver',s:0.82,f:c=>{const k=c==='black'?'#d9dbe2':'#15141a';return `<path d="M0-44C30-44 43-23 40-1C39 11 31 15 27 19L25 36Q12 44 0 44Q-12 44-25 36L-27 19C-31 15-39 11-40-1C-43-23-30-44 0-44Z" fill="${R(c)}" stroke="${C[c].d}" stroke-width="2.5"/>${heart(-17,2,1.05,`fill="${k}"`)}${heart(17,2,1.05,`fill="${k}"`)}<path d="M0 11L-5 21H5Z" fill="${k}"/><path d="M-14 28V39M-5 29V42M5 29V42M14 28V39M-20 28H20" stroke="${k}" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="-15" cy="-28" rx="10" ry="5" fill="#fff" opacity=".6" transform="rotate(-28 -15 -28)"/>`}},
+ cross:{n:'十字架',c:'silver',s:0.98,f:c=>`<path d="M-6-14L-5-32L-13-40L0-50L13-40L5-32L6-14L22-15L30-23L39-9L30 5L22-3L6-4L6 34L14 43L0 54L-14 43L-6 34L-6-4L-22-3L-30 5L-39-9L-30-23L-22-15Z" fill="${F(c)}" stroke="${C[c].d}" stroke-width="2.5" stroke-linejoin="round"/><path d="M0-40V44M-30-9H30" stroke="${C[c].l}" stroke-width="1.5" opacity=".7"/>${gem(0,-9,9)}`},
+ lock:{n:'愛心鎖',c:'silver',s:0.86,f:c=>tube('M-15-8V-26A15 15 0 0 1 15-26V-8',7,c)+heart(0,12,3.1,`fill="${F(c)}" stroke="${C[c].d}" stroke-width="1"`)+heart(0,11,2.4,`fill="none" stroke="${C[c].l}" stroke-width=".7" opacity=".8"`)+`<circle cy="6" r="6" fill="#111"/><path d="M-3 8L-5 23H5L3 8Z" fill="#111"/>`},
+ chain:{n:'鏈條',c:'silver',s:1.12,f:c=>[-40,-20,0,20,40].map((x,i)=>`<g transform="translate(${x} ${8-x*x/110}) rotate(${-x*.8})">${tube(i%2?ring(0,0,12,3):ring(0,0,13,8),3.6,c)}</g>`).join('')},
+ lace:{n:'蕾絲',c:'cream',s:1.1,f:c=>{let h='';for(let i=-2;i<3;i++){const x=i*20;h+=`<circle cx="${x}" cy="4" r="12" fill="${C[c].m}" opacity=".92"/><circle cx="${x}" cy="6" r="8.6" fill="none" stroke="${C[c].d}" stroke-width="1.6" stroke-dasharray="1.5 2.6"/>${heart(x,6,.36,`fill="${C[c].d}" opacity=".75"`)}`}return h+`<rect x="-52" y="-14" width="104" height="13" rx="3" fill="${C[c].m}"/><path d="M-50-4H50" stroke="${C[c].l}" stroke-width="2"/><path d="M-48-9H50" stroke="${C[c].d}" stroke-width="3.4" stroke-dasharray=".1 7" stroke-linecap="round"/>`}},
+ cameo:{n:'浮雕寶石',c:'silver',s:0.9,f:c=>`${Array.from({length:22},(_,i)=>{const a=i/22*6.283;return `<circle cx="${Math.cos(a)*35}" cy="${Math.sin(a)*45}" r="4.6" fill="${R(c)}" stroke="${C[c].d}" stroke-width=".8"/>`}).join('')}<ellipse rx="32" ry="42" fill="${F(c)}" stroke="${C[c].d}"/><ellipse rx="27" ry="37" fill="#1a191f"/><g fill="url(#r-cream)" stroke="#a08f6c" stroke-width=".7"><circle cx="-14" cy="-17" r="7.5"/><path d="M-17 27C-16 17-8 15-8 8C-17 4-18-9-12-17C-5-26 8-24 10-14C11-11 10-8 14-3C14-1 11-1 11 1C12 3 10 4 10 6C10 10 5 9 3 10C3 16 13 17 17 27C8 36-8 36-17 27Z"/></g><path d="M-12-14Q-2-22 7-15M-13-8Q-6-12 0-10" fill="none" stroke="#a08f6c" stroke-width="1.3"/>`},
+ crown:{n:'皇冠',c:'silver',s:0.88,f:c=>`<path d="M-38 28L-44-16L-21 6L0-34L21 6L44-16L38 28Q0 38-38 28Z" fill="${F(c)}" stroke="${C[c].d}" stroke-width="2.5" stroke-linejoin="round"/>${[[-44,-19],[0,-38],[44,-19]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="6.5" fill="url(#prl)" stroke="#777" stroke-width=".6"/>`).join('')}${gem(0,8,8)}${gem(-20,20,5)}${gem(20,20,5)}`},
+ star:{n:'星芒',c:'silver',s:0.74,f:c=>`<path d="M0-48C3-11 11-3 40 0C11 3 3 11 0 48C-3 11-11 3-40 0C-11-3-3-11 0-48Z" fill="${F(c)}" stroke="${C[c].d}" stroke-width="2"/>${gem(0,0,7)}`},
+ watch:{n:'懷錶',c:'silver',s:.98,f:c=>tube(ring(0,-46,9),5,c)+`<rect x="-6" y="-40" width="12" height="10" rx="2" fill="${F(c)}" stroke="${C[c].d}"/><circle cy="6" r="38" fill="${F(c)}" stroke="${C[c].d}" stroke-width="2"/><circle cy="6" r="31" fill="#fffaf0" stroke="${C[c].d}" stroke-width="1.5"/>${Array.from({length:12},(_,i)=>`<path d="M0-22V-${i%3?19:17}" transform="translate(0 6) rotate(${i*30})" stroke="#222" stroke-width="${i%3?1.2:2.2}"/>`).join('')}<g font-family="Georgia,serif" font-size="8.5" font-weight="700" text-anchor="middle" fill="#222"><text y="-15.5">XII</text><text x="24.5" y="9">III</text><text y="33.5">VI</text><text x="-24" y="9">IX</text></g><path d="M0 6L-9-6M0 6L11-9" stroke="#111" stroke-width="2.6" stroke-linecap="round"/><circle cy="6" r="2.8" fill="#111"/><path d="M-22-10A29 29 0 0 1-4-20" stroke="#fff" stroke-width="5" fill="none" opacity=".75" stroke-linecap="round"/>`},
+ locket:{n:'珠邊愛心',c:'silver',s:.8,f:c=>heart(0,2,3.5,`fill="${C[c].d}"`)+heart(0,2,3.35,`fill="none" stroke="${C[c].l}" stroke-width="2.1" stroke-dasharray=".1 2.6" stroke-linecap="round"`)+heart(0,2,2.5,`fill="${F(c)}" stroke="${C[c].d}" stroke-width=".7"`)+`<path d="M-18-14Q-10-25-3-14" stroke="#fff" stroke-width="4" fill="none" opacity=".75" stroke-linecap="round"/>`},
+ button:{n:'鈕扣',c:'black',s:.78,f:c=>`<circle r="40" fill="${R(c)}" stroke="${C[c].d}" stroke-width="2"/><circle r="28" fill="${F(c)}" stroke="${C[c].l}" stroke-width="1.5" stroke-opacity=".6"/>${[[-9,-9],[9,-9],[-9,9],[9,9]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#0b0a0c"/>`).join('')}<path d="M-9-9L9 9M9-9L-9 9" stroke="#efe5cd" stroke-width="3" stroke-linecap="round"/><path d="M-32-12A34 34 0 0 1-12-32" stroke="#fff" stroke-width="5" fill="none" opacity=".65" stroke-linecap="round"/>`},
+ clef:{n:'高音譜號',c:'silver',s:1.05,f:c=>tube('M-8 45C-16 44-15 34-7 35M-8 45C4 52 10 42 7 28L-5-26C-9-48 12-56 11-38C10-18-24-10-24 12C-24 33 21 34 21 12C21-6-9-6-9 10C-9 18-3 21 2 19',6.5,c)},
+ card:{n:'撲克牌',c:'black',s:.84,f:c=>{const k=['wine','pink'].includes(c)?'#a3152f':'#17151a',cd=(a,x,su)=>`<g transform="translate(${x} 0) rotate(${a})"><rect x="-23" y="-34" width="46" height="66" rx="5" fill="#fffdf6" stroke="#6d6559" stroke-width="1.6"/><text x="-15" y="-19" font-family="Georgia,serif" font-weight="700" font-size="15" text-anchor="middle" fill="${su}">A</text>${su==='#a3152f'?heart(3,4,1.25,`fill="${su}"`):`<g fill="${su}">${`<path transform="translate(3 2) scale(1.25 -1.25)" d="M0 13C-15 1-13-10-6-10C-3-10-1-8-1-6L-4-14H4L1-6C1-8 3-10 6-10C13-10 15 1 0 13Z"/>`}</g>`}</g>`;return cd(-20,-14,'#a3152f')+cd(10,10,k)}},
+ spike:{n:'尖刺',c:'black',s:.5,f:c=>`<path d="M-19 26C-15 8-6-26 0-46C6-26 15 8 19 26Q0 36-19 26Z" fill="${F(c)}" stroke="${C[c].d}" stroke-width="2"/><path d="M-9 18Q-5-6-1-28" stroke="${C[c].l}" stroke-width="4" stroke-linecap="round" fill="none"/><ellipse cy="28" rx="22" ry="7" fill="${F(c)}" stroke="${C[c].d}"/>`},
+ rope:{n:'麻花鏈',c:'silver',s:1.05,f:c=>{const d='M-34-38C-46 6-22 46 0 42C24 38 30 0 32-34';return tube(d,8,c)+`<path d="${d}" fill="none" stroke="${C[c].d}" stroke-width="9" stroke-dasharray="1.8 5"/>`+[[-34,-40],[32,-37]].map(p=>`<path transform="translate(${p}) scale(1.15)" d="M0-10L3-3L10-3L5 2L7 9L0 5L-7 9L-5 2L-10-3L-3-3Z" fill="${F(c)}" stroke="${C[c].d}" stroke-width="1.4"/>`).join('')}},
+ puff:{n:'浮雕膠',c:'cream',s:1.0,f:c=>`<path d="M-36-20C-32-46-6-34 6-42C30-52 46-24 34-6C50 12 32 40 8 33C-4 50-36 42-32 20C-52 10-48-10-36-20Z" fill="${C[c].l}" stroke="${C[c].d}" stroke-opacity=".5" stroke-width="1.5"/><g fill="none" stroke-linecap="round"><path d="M-26-18C-8-30 4-10 24-28M-34 4C-14-10 2 16 34 2M-22 28C-8 12 6 30 24 18" stroke="${C[c].d}" stroke-opacity=".38" stroke-width="7"/><path d="M-27-22C-8-34 4-14 24-32M-34 0C-14-14 2 12 34-2M-22 24C-8 8 6 26 24 14" stroke="#fff" stroke-width="5"/></g>`},
+ cluster:{n:'鑽簇',s:1.02,fix:1,f:()=>[[-48,16,6],[-46,3,7],[-38,-6,8],[-34,8,5],[-27,-13,7],[-23,0,6],[-15,-17,9],[-10,-3,5],[0,-19,8],[3,-6,6],[14,-17,9],[14,-2,5],[26,-13,7],[23,0,6],[37,-6,8],[33,8,5],[46,3,7],[48,16,6]].map(p=>gem(...p)).join('')},
+ panda:{n:'熊貓',c:'pink',s:.84,f:c=>`${[-1,1].map(d=>`<circle cx="${d*30}" cy="-27" r="15" fill="#231f24"/><circle cx="${d*30}" cy="-26" r="7" fill="#4a434b"/>`).join('')}<path d="M0-36C30-36 46-16 45 6C44 30 24 41 0 41C-24 41-44 30-45 6C-46-16-30-36 0-36Z" fill="#fffdf8" stroke="#8d857c" stroke-width="1.2"/>${[-1,1].map(d=>`<ellipse cx="${d*19}" cy="3" rx="11.5" ry="14.5" transform="rotate(${d*28} ${d*19} 3)" fill="#231f24"/><circle cx="${d*17}" cy="2" r="5.6" fill="#0b090c"/><circle cx="${d*17-2}" cy="0" r="2.4" fill="#fff"/><ellipse cx="${d*31}" cy="20" rx="6.5" ry="4" fill="#f3a9ba"/>`).join('')}<ellipse cy="15" rx="5.5" ry="3.8" fill="#231f24"/><path d="M-8 23Q-4 28 0 22Q4 28 8 23" fill="none" stroke="#231f24" stroke-width="2.4" stroke-linecap="round"/><g transform="translate(24 -36) rotate(18) scale(.42)">${K.bow.f(c)}</g>`},
+ butterfly:{n:'蝴蝶',c:'lilac',s:.86,f:c=>[1,-1].map(d=>`<g transform="scale(${d} 1)"><path d="M2-4C10-38 42-46 46-28C49-12 30 0 3 4Z" fill="${F(c)}" stroke="${C[c].d}" stroke-width="2"/><path d="M3 4C24 2 40 12 34 28C28 42 10 30 2 10Z" fill="${F(c)}" stroke="${C[c].d}" stroke-width="2"/><path d="M6-4Q22-16 38-27M7 7Q20 14 27 24M7-6Q14-22 28-34" stroke="${C[c].d}" stroke-width="1.6" fill="none" opacity=".7"/><circle cx="36" cy="-26" r="3.4" fill="#fff" opacity=".85"/><circle cx="25" cy="24" r="2.8" fill="#fff" opacity=".85"/><path d="M1-12Q6-28 14-34" stroke="${C[c].d}" stroke-width="2" fill="none" stroke-linecap="round"/></g>`).join('')+`<ellipse cy="3" rx="4" ry="17" fill="${C[c].d}"/>`+gem(0,-6,4.5)},
+ moon:{n:'月亮',c:'gold',s:.72,f:c=>`<path d="M12-42A43 43 0 1 0 38 22A34 34 0 1 1 12-42Z" fill="${F(c)}" stroke="${C[c].d}" stroke-width="2"/><path d="M20-14L24-3L35 1L24 5L20 16L16 5L5 1L16-3Z" fill="${F(c)}" stroke="${C[c].d}" stroke-width="1.4"/>${gem(-22,4,5)}${gem(-13,25,4)}`},
+ cherry:{n:'櫻桃',c:'wine',s:.76,f:c=>`<path d="M-16 12C-12-12 0-30 14-40C14-20 18-4 20 14" fill="none" stroke="#4d5b34" stroke-width="4" stroke-linecap="round"/><path d="M14-40C-2-50-20-44-26-30C-10-26 6-28 14-40Z" fill="#7f9155" stroke="#46522d" stroke-width="1.6"/>${[[-17,24],[21,25]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="17" fill="${R(c)}" stroke="${C[c].d}" stroke-width="1.4"/><ellipse cx="${p[0]-6}" cy="${p[1]-7}" rx="5" ry="3.4" fill="#fff" opacity=".85"/>`).join('')}`},
+ glitter:{n:'金蔥線',c:'gold',s:1.04,f:c=>{let h='';for(let i=0;i<74;i++){const v=q=>{const z=Math.sin(i*q)*4371.3;return z-Math.floor(z)},x=-51+i*102/73,y=-16+(x/51)**2*32+(v(12.9)-.5)*7;h+=`<rect x="-1.7" y="-1.7" width="${2.6+v(7.7)*2}" height="${2.6+v(3.3)*2}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(v(5.1)*90).toFixed(0)})" fill="${[C[c].l,C[c].m,C[c].m,C[c].d,'#fff'][i%5]}"/>`}return h}},
+ dots:{n:'金屬圓點',c:'gold',s:1,f:c=>[[-34,-26],[-8,-36],[20,-28],[36,-6],[8,-10],[-20,-4],[-38,16],[-6,16],[24,18],[4,38]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4.6" fill="${R(c)}" stroke="${C[c].d}" stroke-width=".8"/>`).join('')},
+ gem:{n:'水鑽',s:0.33,fix:1,f:()=>gem(0,0,40)},
+ pearl:{n:'珍珠',s:0.31,fix:1,f:()=>`<circle r="40" fill="url(#prl)" stroke="#8d807c" stroke-width="2"/><ellipse cx="-13" cy="-16" rx="10" ry="7" fill="#fff"/>`},
+ ice:{n:'碎冰',s:0.58,fix:1,f:()=>`<path d="M-30-14L-6-38L26-26L38 6L14 36L-22 30Z" fill="#dfeaf3" opacity=".72" stroke="#fff" stroke-width="2"/><path d="M-30-14L-2-6L-6-38ZM-2-6L38 6L14 36Z" fill="#fff" opacity=".65"/><path d="M-2-6L26-26L38 6ZM-2-6L-22 30L14 36Z" fill="#93a9bd" opacity=".45"/><path d="M-20-12L-8-26" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`},
+ bead:{n:'銀珠',s:0.19,fix:1,f:()=>`<circle r="40" fill="url(#r-silver)" stroke="#444" stroke-width="3"/>`}};
+const CH=Object.keys(K),SMALL=['gem','pearl','ice','bead'];
+const label=it=>K[it.k].fix?K[it.k].n:`${C[it.c].n}${K[it.k].n}`;
+
+/* ===== 指甲 ===== */
+const FG=[{n:'拇指',w:120,l:.94,x:112,y:436,r:-11},{n:'食指',w:104,l:1,x:282,y:402,r:-5},{n:'中指',w:108,l:1.08,x:450,y:392,r:0},{n:'無名指',w:102,l:1,x:616,y:402,r:5},{n:'小指',w:84,l:.82,x:770,y:432,r:11}];
+const SH={almond:'杏仁',oval:'橢圓',square:'方圓',coffin:'芭蕾',stiletto:'尖形'},LN={s:['短',150],m:['中',200],l:['長',250]};
+const shp=i=>S.n[i].sh||S.shape;
+const len=i=>LN[S.len][1]*FG[i].l;
+function nail(i,open){const h=FG[i].w/2,L=len(i),b=h*.94,half=d=>{const X=v=>(v*d).toFixed(1);return{
+ almond:`C${X(h*1.08)}-${L*.55} ${X(h*.66)}-${L} 0-${L}`,oval:`C${X(h*1.04)}-${L*.4} ${X(h)}-${L*.55} ${X(h)}-${L-h}C${X(h)}-${L-h*.35} ${X(h*.58)}-${L} 0-${L}`,
+ square:`C${X(h*1.04)}-${L*.4} ${X(h)}-${L*.6} ${X(h*.98)}-${L-16}Q${X(h*.96)}-${L} ${X(h*.72)}-${L}L0-${L}`,coffin:`C${X(h*1.1)}-${L*.42} ${X(h*.86)}-${L*.7} ${X(h*.56)}-${L-7}Q${X(h*.52)}-${L} ${X(h*.4)}-${L}L0-${L}`,
+ stiletto:`C${X(h*1.12)}-${L*.46} ${X(h*.4)}-${L*.78} 0-${L}`}[shp(i)]};
+ // 左右兩半各自從根部中央畫到甲尖
+ const one=d=>`M0 0C${b*.6*d} 0 ${b*d}-10 ${b*d}-38${half(d)}${open?'':'Z'}`;return one(1)+one(-1)}
+
+/* ===== 狀態 ===== */
+const blank=()=>({b:'nude',fx:'none',it:[]});
+const I=(k,x,y,s=1,r=0,c)=>({k,c:c||K[k].c||'silver',x,y,s:K[k].s*s,r});
+const demo=()=>({shape:'coffin',len:'l',cured:false,n:[
+ {b:'nude',fx:'corset',it:[I('locket',0,-128,.72),I('bow',0,-46,1.06),I('pearl',-40,-92,.7),I('pearl',40,-92,.7)]},
+ {b:'nude',fx:'crack',it:[I('cluster',0,-100,1),I('gem',-12,-152,.75),I('gem',14,-176,.85),I('gem',-4,-206,.6),I('bead',18,-140,1)]},
+ {b:'nude',fx:'argyle',it:[I('watch',0,-122,1),I('rose',-22,-48,.72),I('rose',26,-56,.62,20,'cream'),I('pearl',2,-24,.8),I('spike',0,-214,.8)]},
+ {b:'nude',fx:'piano',it:[I('puff',0,-60,.95),I('cameo',0,-62,.72,0,'black'),I('key',10,-168,.72,14),I('gem',-24,-118,.8)]},
+ {b:'cream',fx:'net',it:[I('clef',0,-108,.95),I('rose',4,-34,.62),I('gem',-20,-62,.7),I('gem',18,-172,.7)]}]});
+let S=demo(),cur=1,sel=-1,focus=-1,tab='charm',color='',brush='black',grain='gem',scope='one',hist=[],soundOn=true,paint=null,lamp=0,note='',shs='one';
+const KEY='vanity-nails-v2',OLD='vanity-nails-v1';
+const old=d=>{if(d?.shape==='claw')d.shape='almond';if(Array.isArray(d?.n))d.n.forEach(n=>{if(n?.sh==='claw')n.sh='almond'});return d};
+const valid=d=>old(d)&&SH[d.shape]&&LN[d.len]&&Array.isArray(d.n)&&d.n.length===5&&d.n.every(n=>(!n.sh||SH[n.sh])&&BASE[n.b]&&FX[n.fx]&&Array.isArray(n.it)&&n.it.every(t=>K[t.k]&&C[t.c]&&[t.x,t.y,t.s,t.r].every(Number.isFinite)));
+try{const d=JSON.parse(localStorage.getItem(KEY));if(valid(d))S=d;else{const o=JSON.parse(localStorage.getItem(OLD));if(valid(o)){o.n.forEach(n=>n.it.forEach(t=>t.s*=1.35));S=o}}}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const mark=()=>{hist.push(JSON.stringify(S));if(hist.length>60)hist.shift();S.cured=false};
+
+/* ===== 聲音 ===== */
+let ac,gel,hum;
+function audio(){if(ac){ac.resume?.();return}try{ac=new(window.AudioContext||window.webkitAudioContext)();const b=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+ const s=ac.createBufferSource(),f=ac.createBiquadFilter();gel=ac.createGain();s.buffer=b;s.loop=true;f.type='lowpass';f.frequency.value=520;gel.gain.value=0;s.connect(f).connect(gel).connect(ac.destination);s.start();
+ const o=ac.createOscillator();hum=ac.createGain();o.frequency.value=110;hum.gain.value=0;o.connect(hum).connect(ac.destination);o.start()}catch{ac=null}}
+const lev=(g,v)=>{if(ac&&g)g.gain.setTargetAtTime(soundOn?v:0,ac.currentTime,.05)};
+function ting(f,d=.3,v=.08,type='sine',w=0){if(!ac||!soundOn)return;const t=ac.currentTime+w,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}
+const clack=()=>{ting(1900,.05,.07,'triangle');ting(320,.07,.12,'triangle',.02)};
+
+/* ===== 繪製 ===== */
+const SP={};let spT;
+function sprite(k,c){const id=k+c;if(SP[id]!==undefined)return SP[id];SP[id]='';
+ const im=new Image();im.onload=()=>{const v=document.createElement('canvas');v.width=v.height=420;v.getContext('2d').drawImage(im,0,0,420,420);v.toBlob(b=>{if(!b)return;SP[id]=URL.createObjectURL(b);clearTimeout(spT);spT=setTimeout(()=>{if(!g)draw();document.querySelectorAll('[data-sp]').forEach(e=>{const u=SP[e.dataset.sp];if(u&&!e.querySelector('image'))e.innerHTML=pic(u)})},40)})};
+ im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-66 -66 132 132" width="420" height="420">${DEFS}<g filter="url(#${K[k].fix?'sh':'bev'})">${K[k].f(c)}</g></svg>`);return''}
+const pic=u=>`<image href="${u}" x="-66" y="-66" width="132" height="132" pointer-events="none"/>`;
+const tf=t=>`translate(${t.x.toFixed(1)} ${t.y.toFixed(1)}) rotate(${t.r.toFixed(1)}) scale(${t.s.toFixed(3)})`;
+const itemSvg=(t,i,n,live)=>{const u=live&&sprite(t.k,t.c);return `<g class="it" data-n="${n}" data-i="${i}" transform="${tf(t)}">${u?`<ellipse rx="${['chain','lace','cluster','glitter'].includes(t.k)?52:40}" ry="${['chain','lace','cluster','glitter'].includes(t.k)?20:43}" fill="transparent"/>${pic(u)}`:`<g ${live?'':`filter="url(#${K[t.k].fix?'sh':'bev'})"`}>${K[t.k].f(t.c)}</g>`}</g>`};
+const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+function crackle(h,L,dark){ // 用固定亂數把格點打散，連起來就是冰裂紋
+ const jt=(a,b)=>{const v=Math.sin(a*127.1+b*311.7)*43758.5;return v-Math.floor(v)-.5},P=(c,q)=>[(-h+c*h/2+jt(c,q)*h*.42).toFixed(1),(-L*.4-q*L*.085+jt(q+9,c)*L*.075).toFixed(1)];let d='';
+ for(let q=0;q<9;q++)for(let c=0;c<5;c++){if(c<4&&jt(c+3,q)>-.36)d+=`M${P(c,q)}L${P(c+1,q)}`;if(jt(c,q+5)>-.4)d+=`M${P(c,q)}L${P(c,q+1)}`}
+ return `<path d="M${-h-4}-${L*.38}Q0-${L*.56} ${h+4}-${L*.38}V${-L-4}H${-h-4}Z" fill="${dark?'#57545c':'#f7f5f3'}" opacity=".9"/><clipPath id="k${Math.round(h)}"><path d="M${-h-4}-${L*.38}Q0-${L*.56} ${h+4}-${L*.38}V${-L-4}H${-h-4}Z"/></clipPath><path clip-path="url(#k${Math.round(h)})" d="${d}" stroke="${dark?'#f1ede6':'#4b4750'}" stroke-width="1.7" fill="none" stroke-linecap="round"/>`}
+function nailSvg(i,live){const n=S.n[i],f=FG[i],p=nail(i),ol=nail(i,true),L=len(i),h=f.w/2,b=BASE[n.b],dark=['black','wine','smoke'].includes(n.b),ik=dark?'#f4efe4':'#17151a';
+ const fx={none:'',french:`<path d="M${-h-4}-${L+6}H${h+4}V-${L*.66}Q0-${L*.86} ${-h-4}-${L*.66}Z" fill="${dark?'url(#pb-chrome)':'#141318'}"/>`,white:`<path d="M${-h-4}-${L+6}H${h+4}V-${L*.56}Q0-${L*.78} ${-h-4}-${L*.56}Z" fill="#fffaf4"/>`,ombre:`<rect x="${-h}" y="${-L}" width="${2*h}" height="${L}" fill="url(#${dark?'fade':'fadeb'})" opacity=".85"/>`,
+  crack:crackle(h,L,dark),stripe:rep(Math.ceil(L/24),j=>`<rect x="${-h-4}" y="${-L+j*24}" width="${2*h+8}" height="12" fill="${ik}"/>`),
+  argyle:rep(Math.ceil(L/22)+1,j=>rep(5,q=>j%2||q%2?'':`<path d="M${(q-2)*h/2}-${j*22+22}l${h/2} 22l${-h/2} 22l${-h/2}-22Z" fill="${ik}"/>`)),
+  piano:`<rect x="${-h-4}" y="${-L-4}" width="${2*h+8}" height="${L*.56}" fill="#fffdf6"/>${rep(5,q=>`<path d="M${(q-2)*h*.46}-${L*.48}V${-L}" stroke="#222" stroke-width="1.6"/>`)}${rep(4,q=>`<rect x="${(q-2)*h*.46+h*.31}" y="${-L*.8}" width="${h*.28}" height="${L*.32}" fill="#141217"/>`)}<path d="M${-h-4}-${L*.47}H${h+4}" stroke="#fffaf0" stroke-width="13"/><path d="M${-h}-${L*.455}H${h}" stroke="#a08f6c" stroke-width="5" stroke-dasharray=".1 9" stroke-linecap="round"/>`,
+  corset:`<rect x="${-h*.56}" y="${-L-4}" width="${h*1.12}" height="${L+8}" fill="${dark?'#2a272c':'#fffdf8'}"/>${rep(Math.ceil(L/34),j=>`<path d="M${-h*.56}-${j*34+6}L${h*.56}-${j*34+40}M${h*.56}-${j*34+6}L${-h*.56}-${j*34+40}" stroke="${ik}" stroke-width="4.5"/>`)}<path d="M${-h*.6}-${L+4}V4M${h*.6}-${L+4}V4" stroke="${ik}" stroke-width="7"/>`,
+  net:`<g stroke="${ik}" stroke-width="1.1" opacity=".8">${rep(Math.ceil(L/11)+12,j=>`<path d="M${-h}-${j*11-60}l${2*h} ${-2*h}M${h}-${j*11-60}l${-2*h} ${-2*h}"/>`)}</g><g fill="${ik}">${rep(6,j=>`<g transform="translate(${(j%2?.45:-.42)*h} ${-L*(.1+j*.15)}) rotate(${j*40})">${rep(5,q=>`<ellipse cy="-8" rx="5" ry="7.5" transform="rotate(${q*72})"/>`)}</g>`)}</g>`,
+  marble:`<g fill="none" stroke="${dark?'#fff':'#3a3840'}" opacity=".55" stroke-linecap="round"><path d="M${-h}-${L*.3}Q${-h*.2}-${L*.36} ${-h*.1}-${L*.55}T${h*.7}-${L*.92}" stroke-width="2.4"/><path d="M${-h*.1}-${L*.55}Q${h*.4}-${L*.5} ${h}-${L*.62}M${-h*.5}-${L*.34}Q${-h*.4}-${L*.15} ${h*.3}-${L*.08}" stroke-width="1.2"/><path d="M${-h}-${L*.32}Q${-h*.1}-${L*.4} 0-${L*.57}T${h*.8}-${L*.95}" stroke-width="10" opacity=".25"/></g>`,cat:`<rect x="${-h}" y="${-L}" width="${2*h}" height="${L}" fill="url(#cat)"/>`}[n.fx];
+ const pt=live&&paint&&paint.n===i?`<path id="pt" d="${paint.d}" fill="none" stroke="${brush==='chrome'?'#c6c9d2':BASE[brush].a}" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>`:'';
+ const gl=S.cured?1:.72;
+ return `<g data-n="${i}" class="nl" transform="translate(${f.x} ${f.y}) rotate(${f.r})"><path d="${p}" transform="translate(11 17)" fill="#2b1d12" opacity=".42" filter="url(#bl7)"/><path d="${p}" transform="translate(3 4)" fill="#2b1d12" opacity=".5" filter="url(#bl2)"/><clipPath id="c${i}"><path d="${p}"/></clipPath><path d="${p}" fill="#e9dcd4"/><g clip-path="url(#c${i})"><rect x="${-h-6}" y="${-L}" width="${2*h+12}" height="${L}" fill="url(#pb-${n.b})" opacity="${b.o}"/><g opacity=".93">${fx}</g>${pt}<rect x="${-h-6}" y="${-L}" width="${2*h+12}" height="${L}" fill="url(#vsh)"/><rect x="${-h-3}" y="${-L}" width="${2*h+6}" height="${L}" fill="url(#side)"/><path d="${ol}" fill="none" stroke="#2b1710" stroke-width="13" opacity=".34" filter="url(#bl2)"/><path d="${ol}" fill="none" stroke="#fff" stroke-width="2" opacity=".4" transform="translate(1.6 1.6)"/>
+ <path d="M${-h*.7}-${L*.2}C${-h*.8}-${L*.45} ${-h*.72}-${L*.66} ${-h*.42}-${L*.83}L${-h*.16}-${L*.85}C${-h*.42}-${L*.66} ${-h*.48}-${L*.42} ${-h*.46}-${L*.19}Z" fill="url(#hl)" opacity="${gl}" filter="url(#bl2)"/><path d="M${-h*.6}-${L*.3}C${-h*.66}-${L*.5} ${-h*.58}-${L*.66} ${-h*.38}-${L*.79}" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity="${gl*.8}"/><path d="M${h*.74}-${L*.12}Q${h*.86}-${L*.36} ${h*.66}-${L*.62}" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="${gl*.42}" filter="url(#bl2)"/><ellipse cx="${-h*.12}" cy="-15" rx="${h*.42}" ry="4" fill="#fff" opacity="${gl*.45}" filter="url(#bl2)"/></g>${n.it.map((t,j)=>itemSvg(t,j,i,live)).join('')}</g>`}
+const ed=()=>tab==='charm'||tab==='grain';
+function selBox(){const t=S.n[cur].it[sel];if(!t||!ed())return'';const f=FG[cur],q=Math.max(17,48*t.s),k=st.getScreenCTM?.()?.a||1,r=clamp(13/k,6,26);
+ return `<g id="sb" transform="translate(${f.x} ${f.y}) rotate(${f.r}) translate(${t.x} ${t.y}) rotate(${t.r})"><rect x="${-q}" y="${-q}" width="${2*q}" height="${2*q}" fill="none" stroke="#fff" stroke-width="${1.5/k}" stroke-dasharray="${5/k} ${4/k}" pointer-events="none"/><g id="hd" style="cursor:grab"><circle cx="${q}" cy="${-q}" r="${r}" fill="#fff" stroke="#111" stroke-width="${1.5/k}"/><path transform="translate(${q} ${-q}) scale(${r/13})" d="M-5 3A6 6 0 1 1 3 5M-5 3L-7-2M-5 3L0 1" fill="none" stroke="#111" stroke-width="2"/></g></g>`}
+function draw(){
+ st.innerHTML=DEFS+FG.map((f,i)=>nailSvg(i,true)).join('')+(focus<0?FG.map((f,i)=>`<text x="${f.x}" y="${f.y+(small()?52:34)}" text-anchor="middle" font-size="${small()?32:17}" fill="${i===cur?'#241b14':'#40352b'}" ${i===cur?'text-decoration="underline"':''}>${f.n}</text>`).join(''):'')+selBox()}
+const nudge=()=>{const e=st.querySelector(`.it[data-n="${cur}"][data-i="${sel}"]`),b=$('sb');if(!e||!b)return draw();e.setAttribute('transform',tf(S.n[cur].it[sel]));b.outerHTML=selBox()};
+let vb=null;
+function view(go){const f=FG[focus];let t=[6,120,872,370];if(f){const a=f.r*Math.PI/180,L=len(focus);const cx=f.x+Math.sin(a)*L/2,cy=f.y-Math.cos(a)*L/2;t=[cx-130,cy-L*.62,260,L*1.24]}
+ const from=vb||t;vb=t;if(calm||!go){st.setAttribute('viewBox',t.join(' '));draw();return}
+ const t0=performance.now();(function s(){const k=clamp((performance.now()-t0)/260,0,1),e=1-(1-k)**3;st.setAttribute('viewBox',from.map((v,i)=>v+(t[i]-v)*e).join(' '));if(k<1&&vb===t)requestAnimationFrame(s);else if(vb===t)draw()})()}
+const HINT={shape:'點一片指甲，再選甲型，每指可以不一樣',paint:'選顏色，按住指甲來回塗',charm:'點貼飾就會放上去，再拖到喜歡的位置',grain:'點一下放一顆，按住可以拖到喜歡的位置',lamp:'按住照燈，直到膠固化'};
+const hint=s=>$('hint').textContent=s||HINT[tab];
+const btn=(id,t,on,x='')=>`<button id="${id}" ${on===undefined?'':`aria-pressed="${!!on}"`} ${x}>${t}</button>`;
+const icon=(k,c)=>{c=c||K[k].c||'silver';const u=sprite(k,c);return `<svg viewBox="-58 -58 116 116" data-sp="${k+c}">${u?pic(u):K[k].f(c)}</svg>`};
+function ui(){
+ $('fingers').innerHTML=btn('f-1','全部',focus<0)+FG.map((f,i)=>btn('f'+i,f.n,focus===i)).join('');
+ $('tabs').innerHTML=Object.entries({shape:'甲型',paint:'上色',charm:'貼飾',grain:'放鑽',lamp:'照燈'}).map(([k,n])=>btn('t-'+k,n,tab===k)).join('');
+ const has=sel>=0&&S.n[cur].it[sel],d=has?'':'disabled';
+ $('edit').innerHTML=btn('undo','回上一步',undefined,hist.length?'':'disabled')+btn('luck','隨機靈感')+btn('big','放大',undefined,d)+btn('small','縮小',undefined,d)+btn('rl','左轉',undefined,d)+btn('rr','右轉',undefined,d)+btn('up','上移一層',undefined,d)+btn('dn','下移一層',undefined,d)+btn('cp','複製',undefined,d)+btn('del','刪除',undefined,d)+btn('wipe','清空重來');
+ const P={shape:()=>`<div class="row">${btn('sc-one','只改'+FG[cur].n,shs==='one')}${btn('sc-all','整隻手',shs==='all')}</div><div class="row">${Object.entries(SH).map(([k,n])=>btn('s-'+k,n,shp(cur)===k)).join('')}</div><p>長度（整隻手）</p><div class="row">${Object.entries(LN).map(([k,n])=>btn('l-'+k,n[0],S.len===k)).join('')}</div>`,
+  paint:()=>`<div class="row">${Object.entries(BASE).map(([k,b])=>btn('b-'+k,`<span class="sw" style="background:linear-gradient(135deg,${b.a},${b.b})"></span>${b.n}`,brush===k)).join('')}${btn('fill','整手塗滿')}</div><div class="row">${btn('scope',scope==='one'?'效果套用：這一指':'效果套用：整隻手')}${Object.entries(FX).map(([k,n])=>btn('x-'+k,n,S.n[cur].fx===k)).join('')}</div>`,
+  charm:()=>`<div class="row pal">${CH.map(k=>`<button data-k="${k}" id="k-${k}">${icon(k,K[k].fix?'':color)}${K[k].n}</button>`).join('')}</div><div class="row">${btn('c-','原色',!color)}${Object.entries(C).map(([k,c])=>btn('c-'+k,`<span class="sw" style="background:linear-gradient(135deg,${c.l},${c.m},${c.d})"></span>${c.n}`,color===k)).join('')}</div>`,
+  grain:()=>`<div class="row pal">${SMALL.map(k=>btn('g-'+k,icon(k)+K[k].n,grain===k)).join('')}</div>`,
+  lamp:()=>`<button class="lamp" id="uv"><i></i><b>${S.cured?'固化完成，可以看設計單了':'按住照燈'}</b></button>`};
+ const old=$('panel').querySelector('.pal')?.scrollLeft||0,ed=$('edit').scrollLeft;$('panel').innerHTML=P[tab]();const pl=$('panel').querySelector('.pal');if(pl)pl.scrollLeft=old;hint()}
+const all=()=>{draw();ui();save()};
+
+/* ===== 動作 ===== */
+const small=()=>innerWidth<700;
+function setFocus(i){focus=i;if(i>=0)cur=i;sel=-1;ui();view(true)}
+function add(k,n=cur,x,y){const nl=S.n[n];if(nl.it.length>=45){hint('這一指已經放滿了，先刪掉幾個吧');return}
+ mark();if(n!==cur||small()&&focus<0){cur=n;if(small())focus=n}
+ const c=nl.it.filter(t=>!K[t.k].fix).length;nl.it.push(I(k,x??rnd(-5,5),y??-(42+(c*68)%Math.max(60,len(n)-70)),1,rnd(-7,7),color&&!K[k].fix?color:undefined));sel=nl.it.length-1;audio();clack();ui();save();view(true)}
+function luck(){
+ const T=pickOne([{b:['nude','cream'],c:['silver','black'],k:['watch','key','card','clef','bow'],x:['argyle','stripe','piano','corset']},{b:['nude','smoke'],c:['cream','silver'],k:['cluster','cluster','locket','puff','cameo'],x:['crack','net','marble']},{b:['nude','black'],c:['black','silver'],k:['button','lock','locket','spike','rose'],x:['corset','net','stripe']},{b:['nude','cream','black'],c:['black','cream','silver'],k:['rose','key','bow','cameo','cross']},{b:['nude','wine','black'],c:['silver','wine','black'],k:['skull','cross','rose','chain','lock']},{b:['pink','nude','cream'],c:['black','pink','silver'],k:['paw','bow','lock','star','crown']},{b:['lilac','nude','cream'],c:['lilac','cream','silver'],k:['butterfly','panda','bow','moon','pearl'],x:['white','french','marble']},{b:['nude','pink'],c:['gold','cream'],k:['glitter','bow','dots','cherry','moon'],x:['white']},{b:['chrome','smoke','black'],c:['silver','black'],k:['star','skull','key','chain','cross']},{b:['cream','nude'],c:['cream','gold','silver'],k:['cameo','lace','crown','rose','key']}]);
+ mark();const ks=[...T.k].sort(()=>Math.random()-.5);sel=-1;S.shape=pickOne(Object.keys(SH));
+ S.n=S.n.map((_,i)=>{const L=len(i),h=FG[i].w/2-14,it=[],b=Math.random()<.6?T.b[0]:pickOne(T.b);if(Math.random()<.5)it.push(I('ice',rnd(-10,10),-L*.52,rnd(.8,1.1),rnd(0,90)));
+  if(i<4||Math.random()<.5){let c=pickOne(T.c);if(b==='black'&&c==='black')c='silver';it.push(I(ks[i],0,-52,FG[i].w/112,rnd(-8,8),c));if(i<4&&Math.random()<.45)it.push(I(pickOne(['star','cross','key']),rnd(-8,8),-L*.74,.5,rnd(-15,15),'silver'))}
+  for(let j=0,m=3+Math.random()*4;j<m;j++)it.push(I(pickOne(['gem','gem','pearl','bead']),rnd(-h,h),-rnd(96,L*.84),rnd(.7,1.15)));
+  return{b,fx:Math.random()<(T.x?.7:.4)?pickOne(T.x||['french','ombre','marble','cat']):'none',it}});
+ audio();[1047,1319,1568,2093].forEach((f,i)=>ting(f,.4,.06,'sine',i*.07));all()}
+const editIt=fn=>{const a=S.n[cur].it;if(!a[sel])return;mark();fn(a[sel],a);all()};
+const ACT={undo(){paint=null;if(hist.length){S=JSON.parse(hist.pop());sel=-1;all();view()}},luck,big:()=>editIt(t=>t.s=Math.min(t.s*1.15,2.6)),small:()=>editIt(t=>t.s=Math.max(t.s/1.15,.07)),rl:()=>editIt(t=>t.r-=15),rr:()=>editIt(t=>t.r+=15),
+ up:()=>editIt((t,a)=>{if(sel<a.length-1){a.splice(sel,1);a.splice(++sel,0,t)}}),dn:()=>editIt((t,a)=>{if(sel>0){a.splice(sel,1);a.splice(--sel,0,t)}}),cp:()=>editIt((t,a)=>{if(a.length<45){a.push({...t,x:t.x+10,y:t.y-14});sel=a.length-1}}),del:()=>editIt((t,a)=>{a.splice(sel,1);sel=-1;ting(500,.1,.08)}),
+ wipe(){mark();S.n=S.n.map(n=>({...blank(),...(n.sh?{sh:n.sh}:{})}));sel=-1;all()},fill(){mark();S.n.forEach(n=>n.b=brush);audio();ting(880,.4);all()},scope(){scope=scope==='one'?'all':'one';ui()},
+ snd(){soundOn=!soundOn;$('snd').setAttribute('aria-pressed',soundOn)},card:()=>openCard(),close:()=>$('dlg').close()};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.id,v=id.slice(2);audio();
+ if(ACT[id])ACT[id]();else if(/^f-?\d$/.test(id))setFocus(+id.slice(1));else if(id.startsWith('t-')){tab=v;sel=-1;draw();ui()}
+ else if(id.startsWith('sc-')){shs=v.slice(1);ui()}else if(id.startsWith('s-')){mark();if(shs==='all'){S.shape=v;S.n.forEach(n=>delete n.sh)}else S.n[cur].sh=v;ting(700,.12);all()}else if(id.startsWith('l-')){mark();const o=LN[S.len][1],q=LN[v][1]/o;S.len=v;S.n.forEach(n=>n.it.forEach(t=>t.y*=q));all();view(true)}
+ else if(id.startsWith('b-')){brush=v;ui()}else if(id.startsWith('x-')){mark();(scope==='all'?S.n:[S.n[cur]]).forEach(n=>n.fx=v);ting(990,.2);all()}
+ else if(id.startsWith('c-')){color=v;const t=S.n[cur].it[sel];if(t&&!K[t.k].fix)editIt(t=>t.c=v||K[t.k].c);else ui()}
+ else if(id.startsWith('g-')){grain=v;ui()}else if(b.dataset.k&&!drop)add(b.dataset.k);drop=false;
+ $(id)?.focus({preventScroll:true})});
+
+/* 從貼飾盤拖到指甲 */
+let pull=null,drop=false;
+$('panel').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-k]');drop=false;if(b)pull={k:b.dataset.k,x:e.clientX,y:e.clientY,g:null}});
+addEventListener('pointermove',e=>{if(!pull)return;if(!pull.g&&Math.hypot(e.clientX-pull.x,e.clientY-pull.y)>12){pull.g=document.createElement('div');pull.g.id='ghost';pull.g.innerHTML=icon(pull.k,K[pull.k].fix?'':color);document.body.append(pull.g)}if(pull.g){pull.g.style.left=e.clientX+'px';pull.g.style.top=e.clientY+'px'}});
+addEventListener('pointerup',e=>{if(!pull)return;const p=pull;pull=null;if(!p.g)return;p.g.remove();drop=true;setTimeout(()=>drop=false,50);const h=hit(e);if(h)add(p.k,h.n,h.x,h.y)});
+addEventListener('pointercancel',()=>{pull?.g?.remove();pull=null});
+
+/* 舞台座標 */
+const pt=e=>{const m=st.getScreenCTM().inverse();return{x:e.clientX*m.a+e.clientY*m.c+m.e,y:e.clientX*m.b+e.clientY*m.d+m.f}};
+const loc=(p,i)=>{const f=FG[i],a=-f.r*Math.PI/180,x=p.x-f.x,y=p.y-f.y;return{x:x*Math.cos(a)-y*Math.sin(a),y:x*Math.sin(a)+y*Math.cos(a)}};
+const inside=(q,i)=>Math.abs(q.x)<FG[i].w/2+4&&q.y<8&&q.y>-len(i)-8;
+const hit=e=>{const p=pt(e);for(let i=0;i<5;i++){const q=loc(p,i);if(inside(q,i))return{n:i,...q}}return null};
+let g=null;
+function stroke(q){const n=paint.n,L=len(n),h=FG[n].w/2;paint.d+=(paint.d?'L':'M')+q.x.toFixed(1)+' '+q.y.toFixed(1)+(paint.d?'':'l.1 0');
+ for(let r=0;r<9;r++)for(let c=-1;c<2;c++)if(Math.hypot(q.x-c*h*.6,q.y+L*(r+.6)/10)<27)paint.s.add(r*3+c);
+ $('pt')?.setAttribute('d',paint.d);if(paint.s.size>=23){S.n[n].b=brush;paint=null;lev(gel,0);[784,1175,1568].forEach((f,i)=>ting(f,.4,.07,'sine',i*.06));all();hint('塗好了，亮亮的！')}}
+st.addEventListener('pointerdown',e=>{audio();try{st.setPointerCapture(e.pointerId)}catch{}
+ let h=hit(e);if(!h&&tab==='paint'&&focus>=0)h={n:focus,...loc(pt(e),focus)};const it=e.target.closest?.('.it');
+ if(ed()&&e.target.closest?.('#hd')){const t=S.n[cur].it[sel],q=loc(pt(e),cur);mark();g={m:'turn',t,a:Math.atan2(q.y-t.y,q.x-t.x),d:Math.hypot(q.x-t.x,q.y-t.y),s:t.s,r:t.r};return}
+ if(ed()&&it&&!(small()&&focus<0)&&(tab==='charm'||SMALL.includes(S.n[+it.dataset.n].it[+it.dataset.i].k))){cur=+it.dataset.n;sel=+it.dataset.i;const t=S.n[cur].it[sel],q=loc(pt(e),cur);g={m:'move',t,ox:t.x-q.x,oy:t.y-q.y,first:true};draw();ui();return}
+ if(!h){if(sel>=0){sel=-1;draw();ui()}return}
+ if(small()&&focus<0){setFocus(h.n);return}
+ if(h.n!==cur||sel>=0){cur=h.n;sel=-1;draw();ui()}
+ if(tab==='paint'){if(!paint||paint.n!==h.n||paint.c!==brush){paint={n:h.n,d:'',s:new Set(),c:brush}}mark();draw();g={m:'paint'};lev(gel,.3);stroke(h)}
+ if(tab==='grain'){const a=S.n[h.n].it;if(a.length>=45){hint('這一指已經放滿了，先刪掉幾個吧');return}mark();const t=I(grain,h.x,h.y);a.push(t);sel=a.length-1;g={m:'move',t,ox:0,oy:0,first:false};ting(rnd(2300,3400),.2,.07);draw();ui()}});
+st.addEventListener('pointermove',e=>{if(!g)return;const p=pt(e);
+ if(g.m==='turn'){const q=loc(p,cur),t=g.t;t.s=clamp(g.s*Math.hypot(q.x-t.x,q.y-t.y)/g.d,.07,2.6);t.r=g.r+(Math.atan2(q.y-t.y,q.x-t.x)-g.a)*180/Math.PI;nudge()}
+ if(g.m==='move'){if(g.first){const t={...g.t};mark();g.first=false}const t=g.t;let q=loc(p,cur);
+  if(!inside(q,cur)){const h=hit(e);if(h&&h.n!==cur&&S.n[h.n].it.length<45){S.n[cur].it.splice(sel,1);t.r+=FG[cur].r-FG[h.n].r;cur=h.n;S.n[cur].it.push(t);sel=S.n[cur].it.length-1;q=h;ui();draw()}}
+  t.x=clamp(q.x+g.ox,-FG[cur].w/2,FG[cur].w/2);t.y=clamp(q.y+g.oy,-len(cur),4);nudge()}
+ if(g.m==='paint'&&paint)stroke(loc(p,paint.n));});
+const end=()=>{if(!g)return;const m=g.m;g=null;lev(gel,0);if(m==='move'||m==='turn')clack();if(m==='paint'){if(paint){ui();hint('再來回塗一下，把空白補滿')}save();return}ui();save()};
+st.addEventListener('pointerup',end);st.addEventListener('pointercancel',end);
+addEventListener('keydown',e=>{if($('dlg').open||sel<0||!ed())return;const mv={ArrowLeft:[-3,0],ArrowRight:[3,0],ArrowUp:[0,-3],ArrowDown:[0,3]}[e.key];if(mv){e.preventDefault();editIt(t=>{t.x+=mv[0];t.y+=mv[1]})}if(e.key==='Delete'||e.key==='Backspace')ACT.del();if(e.key==='+')ACT.big();if(e.key==='-')ACT.small()});
+
+/* 照燈：按住 2.4 秒 */
+let uv=false,lt=0;
+$('panel').addEventListener('pointerdown',e=>{if(e.target.closest('#uv')&&!S.cured){uv=true;lamp=0;audio();lev(hum,.1);lt=performance.now();requestAnimationFrame(cure)}});
+$('panel').addEventListener('keydown',e=>{if(e.target.id==='uv'&&(e.key===' '||e.key==='Enter')&&!uv&&!S.cured){e.preventDefault();uv=true;lamp=0;lt=performance.now();cure()}});
+const off=()=>{if(uv){uv=false;lev(hum,0)}};for(const x of['pointerup','pointercancel','keyup','blur'])addEventListener(x,off);
+function cure(){const now=performance.now();lamp=clamp(lamp+(uv?now-lt:-(now-lt)*2)/2400,0,1);lt=now;$('lampfx').style.opacity=lamp*.75;const i=$('uv')?.firstElementChild;if(i)i.style.transform=`scaleX(${lamp})`;
+ if(lamp>=1&&uv){off();S.cured=true;lamp=0;$('lampfx').style.opacity=0;[1047,1319,1568,2093,2637].forEach((f,i)=>ting(f,.6,.07,'sine',i*.09));focus=-1;all();view(true);hint('固化完成！打開設計單看看');return}
+ if(lamp>0||uv)requestAnimationFrame(cure)}
+
+/* ===== 設計單 ===== */
+const FONT='"Noto Serif TC","Songti TC",PMingLiU,"Noto Serif CJK TC",serif';
+const svgTo=(x,svg,a,b,w,h)=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>{x.drawImage(im,a,b,w,h);ok()};im.onerror=no;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});
+async function render(){
+ const w=1080,cv=document.createElement('canvas'),x=cv.getContext('2d');cv.width=w;
+ const mix=new Set(S.n.map((_,i)=>shp(i))).size>1,rows=S.n.map((n,i)=>{const m={};n.it.forEach(t=>{const l=label(t);m[l]=(m[l]||0)+1});return[FG[i].n,`${BASE[n.b].n}${n.fx==='none'?'':'＋'+FX[n.fx]}`,Object.entries(m).map(([k,v])=>v>1?`${k}×${v}`:k).join('、')||'不加貼飾'].map((v,j)=>j===2&&mix?`【${SH[shp(i)]}】${v}`:v)});
+ const wrap=(s,W)=>{const o=[''];for(const c of Array.from(s)){if(x.measureText(o.at(-1)+c).width>W)o.push('');o[o.length-1]+=c}return o};
+ x.font=`26px ${FONT}`;const body=rows.map(r=>wrap(r[2],640)),nt=note.trim()?wrap('備註：'+note.trim(),900):[];
+ let H=800+body.reduce((a,b)=>a+b.length*38+22,0)+(nt.length?nt.length*38+24:0)+60;cv.height=H;
+ x.fillStyle='#f5efe2';x.fillRect(0,0,w,H);const gr=x.createLinearGradient(0,0,w,H);['#e6d6b0','#957b49','#eadcb8','#8b7242','#e0cfa6'].forEach((c,i)=>gr.addColorStop(i/4,c));x.strokeStyle=gr;x.lineWidth=8;x.strokeRect(24,24,w-48,H-48);x.lineWidth=1.5;x.strokeRect(38,38,w-76,H-76);
+ x.textAlign='center';x.fillStyle='#3a2e25';x.font=`600 50px ${FONT}`;x.fillText('美甲設計單',w/2,118);await svgTo(x,`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 -60 120 120" width="240" height="240">${DEFS}${K.panda.f('lilac')}</svg>`,w/2-245,52,96,96);x.fillStyle='#7a6545';
+ x.fillStyle='#b3a998';x.fillRect(64,192,w-128,500);
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="6 95 872 440" width="1744" height="880">${DEFS}${FG.map((f,i)=>nailSvg(i)).join('')}</svg>`;
+ await new Promise((ok,no)=>{const im=new Image();im.onload=()=>{x.drawImage(im,70,196,940,498);ok()};im.onerror=no;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});
+ x.fillStyle='#3a2e25';x.font=`600 30px ${FONT}`;x.fillText(`甲型：${mix?'每指不同':SH[shp(0)]}　長度：${LN[S.len][0]}`,w/2,746);
+ x.textAlign='left';let y=806;rows.forEach((r,i)=>{x.fillStyle='#3a2e25';x.font=`600 26px ${FONT}`;x.fillText(r[0],80,y);x.fillStyle='#65574a';x.font=`26px ${FONT}`;x.fillText(r[1],180,y);x.fillStyle='#3a2e25';body[i].forEach((l,j)=>x.fillText(l,370,y+j*38));y+=body[i].length*38+8;x.fillStyle='#cbbd9f';x.fillRect(80,y-24,w-160,1);y+=14});
+ if(nt.length){y+=12;x.fillStyle='#3a2e25';x.font=`26px ${FONT}`;nt.forEach((l,j)=>x.fillText(l,80,y+j*38))}
+ return cv.toDataURL('image/png')}
+async function openCard(){if(!$('dlg').open)$('dlg').showModal();try{const u=await render();$('out').src=u;$('dl').href=u}catch{$('out').alt='圖片產生失敗，請直接截圖梳妝台畫面'}}
+let nt;$('note').addEventListener('input',()=>{note=$('note').value;clearTimeout(nt);nt=setTimeout(openCard,350)});
+if(window.claude)$('dl').hidden=true;            // 預覽框不允許下載，改用長按存圖
+
+function scene(){
+ document.querySelectorAll('.orn').forEach((o,i)=>o.innerHTML=`<g transform="rotate(${[0,90,-90,180][i]})">${K.rose.f('cream')}</g>`);
+ const W=$('deco').clientWidth,H=$('deco').clientHeight,n=Math.max(8,Math.round(W/46)),u=W/n,drop=x=>16+Math.pow(Math.abs(x/W*2-1),2.2)*Math.min(H*.3,150);let h='',net='';
+ for(let i=0;i<n;i++){const x=(i+.5)*u,y=drop(x);h+=`<circle cx="${x}" cy="${y}" r="${u*.54}" fill="#fffaf0" opacity=".9"/><circle cx="${x}" cy="${y+2}" r="${u*.38}" fill="none" stroke="#b7a88c" stroke-width="2" stroke-dasharray="2 4"/>`;for(let a=0;a<6;a++){const q=a/6*6.283;h+=`<ellipse cx="${x+Math.cos(q)*u*.17}" cy="${y+2+Math.sin(q)*u*.17}" rx="${u*.09}" ry="${u*.05}" transform="rotate(${a*60} ${x+Math.cos(q)*u*.17} ${y+2+Math.sin(q)*u*.17})" fill="#b7a88c"/>`}}
+ let d='M0 0';for(let x=0;x<=W;x+=8)d+=`L${x} ${drop(x)}`;d+=`L${W} 0Z`;
+ $('deco').innerHTML=`<defs><pattern id="net" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 8L8 0L16 8L8 16Z" fill="none" stroke="#b7a88c" stroke-width="1"/><circle cx="8" cy="8" r="2.2" fill="#b7a88c"/></pattern></defs>${h}<path d="${d}" fill="#fffaf0" opacity=".93"/><path d="${d}" fill="url(#net)" opacity=".7"/>`;
+ const cr=(x,y,l=13)=>`<path d="M${x} ${y-4}V${y}" stroke="#8f774b"/><path d="M${x} ${y}L${x+4} ${y+l*.6}L${x} ${y+l}L${x-4} ${y+l*.6}Z" fill="#f4f8fa" stroke="#8d9aa3" stroke-width=".8"/>`;
+ const arm=(x,y)=>`<path d="M0 118C${x*.35} 150 ${x} 140 ${x} ${y}" fill="none" stroke="#6e5730" stroke-width="5"/><path d="M0 118C${x*.35} 150 ${x} 140 ${x} ${y}" fill="none" stroke="#c9a961" stroke-width="2.6"/><ellipse cx="${x}" cy="${y}" rx="12" ry="4" fill="#c9a961" stroke="#6e5730"/><rect x="${x-3.5}" y="${y-24}" width="7" height="22" fill="#fffaf0" stroke="#b7a88c"/><circle cx="${x}" cy="${y-32}" r="15" fill="#ffedb8" opacity=".45"/><path d="M${x} ${y-42}Q${x+6} ${y-31} ${x} ${y-25}Q${x-6} ${y-31} ${x} ${y-42}Z" fill="#fff3c4" stroke="#d9a441" stroke-width=".8"/>${cr(x-9,y+8)}${cr(x+9,y+8)}${cr(x,y+10,17)}`;
+ $('lamp0').innerHTML=`<path d="M0 0V60" stroke="#6e5730" stroke-width="3" stroke-dasharray="6 3"/><path d="M0 56C10 66 5 78 5 86C16 96 12 112 0 124C-12 112-16 96-5 86C-5 78-10 66 0 56Z" fill="#dfe8ec" stroke="#8f774b" stroke-width="2"/>${arm(-86,104)+arm(86,104)+arm(-44,96)+arm(44,96)}${[-66,-32,32,66].map(x=>cr(x,146-Math.abs(x)*.1,15)).join('')}<circle cy="152" r="9" fill="#e9f1f4" stroke="#8d9aa3"/>${cr(0,163,20)}`}
+function boot(d){$('logo').innerHTML=K.panda.f('lilac');scene();if(d&&valid(d.S))S=d.S;ui();view();addEventListener('resize',()=>{scene();view()})}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body>
+</html>
